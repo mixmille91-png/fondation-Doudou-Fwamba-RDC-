@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fondation Doudou Fwamba</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Lightbox2 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4;}
+    header, footer { background: #004080; color: white; text-align: center; padding: 20px;}
+    nav { background: #003366; text-align: center; padding: 10px;}
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold;}
+    section { padding: 20px;}
+.gallery img { width: 150px; margin: 10px; border-radius: 5px;}
+    #mapid { height: 400px; margin-top: 20px;}
+    form input, form textarea, form button { display: block; margin: 10px 0; padding: 10px; width: 100%; max-width: 400px;}
+    select { margin-left: 10px; padding: 5px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Fondation Doudou Fwamba</h1>
+  <p id="slogan">Pour l'éducation et la dignité</p>
+</header>
+
+<nav>
+  <a href="#mission">Mission</a>
+  <a href="#map">Carte</a>
+  <a href="#gallery">Galerie</a>
+  <a href="#donate">Don</a>
+  <select id="lang">
+    <option value="fr">FR</option>
+    <option value="en">EN</option>
+  </select>
+</nav>
+
+<section id="mission">
+  <h2 id="mission-title">Notre mission</h2>
+  <p id="mission-text">Nous œuvrons pour les enfants et familles vulnérables en RDC.</p>
+</section>
+
+<section id="map">
+  <h2>Carte interactive</h2>
+  <div id="mapid"></div>
+</section>
+
+<section id="gallery">
+  <h2>Galerie</h2>
+  <div class="gallery">
+    <a href="https://via.placeholder.com/800x600" data-lightbox="galerie" data-title="Distribution de kits">
+      <img src="https://via.placeholder.com/150" alt="Kit">
+    </a>
+    <a href="https://via.placeholder.com/800x600" data-lightbox="galerie" data-title="Soutien scolaire">
+      <img src="https://via.placeholder.com/150" alt="École">
+    </a>
+  </div>
+</section>
+
+<section id="donate">
+  <h2>Faire un don</h2>
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="e032e789-7a9f-4b52-9ca0-91e838645ab9">
+    <input type="text" name="name" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre email" required>
+    <textarea name="message" placeholder="Votre message ou intention de don" required></textarea>
+    <button type="submit">Envoyer</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; Fondation Doudou Fwamba</p>
+</footer>
+
+<script>
+  // Leaflet map
+  var map = L.map('mapid').setView([0.5143, 25.1919], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.marker([0.5143, 25.1919]).addTo(map).bindPopup("Centre d'action à Kisangani");
+
+  // Multilingue
+  const translations = {
+    fr: {
+      slogan: "Pour l'éducation et la dignité",
+      "mission-title": "Notre mission",
+      "mission-text": "Nous œuvrons pour les enfants et familles vulnérables en RDC."
+},
+    en: {
+      slogan: "For education and dignity",
+      "mission-title": "Our Mission",
+      "mission-text": "We work for vulnerable children and families in the DRC."
+}
+};
+
+  document.getElementById('lang').addEventListener('change', function() {
+    const lang = this.value;
+    document.getElementById('slogan').textContent = translations[lang].slogan;
+    document.getElementById('mission-title').textContent = translations[lang]["mission-title"];
+document.getElementById('mission-text').textContent = translations[lang]["mission-text"];
+});
+</script>
+
+</body>
+</html>
